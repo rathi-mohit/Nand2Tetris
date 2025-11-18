@@ -1,0 +1,1 @@
+{"name":"Local: a","url":"d:\\Nand2Tetris\\my_projects\\6\\a.cpp","tests":[{"id":1759667067726,"input":"Insert 5\nInsert 7\nInsert 4\nInsert 10\nInsert 20\nDelete 10\nInsert 8\nDelete 7\nPostOrder","output":""}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"d:\\Nand2Tetris\\my_projects\\6\\a.cpp","group":"local","local":true}

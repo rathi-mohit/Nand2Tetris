@@ -1,0 +1,77 @@
+class Memory {
+    static Array ram;
+
+    static Array heap;
+    static Array heap_end;
+    static Array freeList;
+    static Array freeListTail;
+
+    static int LENGTH;
+    static int NEXT;
+    static int ALLOC_LENGTH;
+
+    function void init() {
+        let ram = 0;    
+        let heap = 2048;
+        let heap_end = 16384;
+        let freeList = heap;
+        let LENGTH = 1;
+        let NEXT = 0;
+        let ALLOC_LENGTH = -1;
+
+        let freeList[LENGTH] = heap_end - heap + 1;
+        let freeList[NEXT] = null;
+
+        return;
+    }
+
+    function int peek(int address) {
+        return ram[address];
+    }
+
+    function void poke(int address, int value) {
+        let ram[address] = value;
+        return;
+    }
+
+    function Array alloc(int size) {
+        var Array prev, curr;
+        var int rem;
+
+        let prev = null;
+        let curr = freeList;
+
+        while (curr > 0) {
+            if (curr[LENGTH] > size + 2) {
+                let rem = curr[LENGTH] - size - 2;
+                let curr[LENGTH] = rem;
+                let curr[rem + 1] = size + 2; 
+                return (curr + rem + 2);
+            }
+            else {
+                if (curr[LENGTH] = size + 2) {
+                    if (curr = freeList) {
+                        let freeList = curr[NEXT];
+                    }
+                    else {
+                        let prev[NEXT] = curr[NEXT];
+                    }
+                    return curr + 2;
+                }
+                else {
+                    let prev = curr;
+                    let curr = curr[NEXT];
+                }
+            }
+        }
+        return 0;
+    }
+
+    function void deAlloc(int object) {
+        var Array temp;
+        let temp = freeList;
+        let freeList = object - 2;
+        let freeList[NEXT] = temp;
+        return;
+    }    
+}

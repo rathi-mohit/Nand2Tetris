@@ -1,0 +1,19 @@
+// This file is part of www.nand2tetris.org
+// and the book "The Elements of Computing Systems"
+// by Nisan and Schocken, MIT Press.
+// File name: projects/1/Mux.hdl
+/** 
+ * Multiplexor:
+ * if (sel = 0) out = a, else out = b
+ */
+CHIP myMux {
+    IN a, b, sel;
+    OUT out;
+
+    PARTS:
+    
+    myNot(in = sel, out = selnot);
+    myAnd(a = a, b = selnot, out = l1);
+    myAnd(a = sel, b = b, out = l2);
+    myOr(a = l1, b = l2, out = out);
+}

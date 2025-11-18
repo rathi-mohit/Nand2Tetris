@@ -1,0 +1,19 @@
+// This file is part of www.nand2tetris.org
+// and the book "The Elements of Computing Systems"
+// by Nisan and Schocken, MIT Press.
+// File name: projects/1/Xor.hdl
+/**
+ * Exclusive-or gate:
+ * if ((a and Not(b)) or (Not(a) and b)) out = 1, else out = 0
+ */
+CHIP myXor {
+    IN a, b;
+    OUT out;
+
+    PARTS:
+    myNot(in = a, out = a1);
+    myNot(in = b, out = b1);
+    myAnd(a = a1, b = b, out = l);
+    myAnd(a = a, b = b1, out = r);
+    myOr(a = l, b = r, out = out);
+}

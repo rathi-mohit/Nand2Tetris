@@ -1,0 +1,158 @@
+class TicTacToeGame {
+   field Array board; // the square of this game
+   field int currPlayer;
+
+   /** Constructs a new square game. */
+   constructor TicTacToeGame new() {
+      var int i; 
+      let board = Array.new(9);
+      let i = 0;
+      let currPlayer = 1;
+      while (i < 9) {
+         let board[i] = 0;
+         let i = i + 1;
+      }
+      return this;
+   }
+
+   method void dispose() {
+      do board.dispose();
+      do Memory.deAlloc(this);
+      return;
+   }
+
+   method bool checkFull() {
+      var int i;
+      var bool ans;
+      let ans = true;
+      let i = 0;
+      while (i < 9) {
+         if (board[i] = 0) {
+            let ans = false;
+         }
+         let i = i + 1;
+      }
+      return ans;
+   }
+
+   method bool checkWin(int p) {
+      var bool ans;
+      let ans = false;
+
+      if ((board[0] = p & board[1] = p & board[2] = p) |
+         (board[3] = p & board[4] = p & board[5] = p) |
+         (board[6] = p & board[7] = p & board[8] = p)) {
+            let ans = true;
+      }
+      else {
+         if ((board[0] = p & board[3] = p & board[6] = p) |
+            (board[2] = p & board[5] = p & board[8] = p) |
+            (board[1] = p & board[4] = p & board[7] = p)) {
+               let ans = true;
+         }
+         else {
+            if ((board[0] = p & board[4] = p & board[8] = p) |
+               (board[2] = p & board[4] = p & board[6] = p)) {
+                  let ans = true;
+            }
+         }
+      }
+
+      return ans;
+   }
+
+   method void drawX(int x, int y) {
+      do Screen.drawLine(x - 20, y - 20, x + 20, y + 20);
+      do Screen.drawLine(x - 20, y + 20, x + 20, y - 20);
+      return;
+   }
+
+   method void drawO(int x, int y) {
+      do Screen.drawCircle(x, y, 20);
+      return;
+   }
+
+   method void displayBoard() {
+      var int i, row, col;
+      var int x, y;
+      do Screen.clearScreen();
+      do Screen.setColor(true);
+
+      do Screen.drawLine(170, 0, 170, 255);
+      do Screen.drawLine(341, 0, 341, 255);
+      do Screen.drawLine(0, 84, 511, 84);
+      do Screen.drawLine(0, 169, 511, 169);
+      
+      let i = 0;
+      while (i < 9) {
+         let row = i / 3;
+         let col = i - (row * 3); // (i % 3);
+         if (col = 0) { let x = 85; }
+         else {
+            if (col = 1) { let x = 255; }
+            else { let x = 426; }
+         } 
+         if (row = 0) { let y = 42; }
+         else {
+            if (row = 1) { let y = 126; }
+            else { let y = 212; }
+         }
+
+         if (board[i] = 1) {
+            do drawX(x, y);   
+         }
+         if (board[i] = 2) {
+            do drawO(x, y);
+         }
+         let i = i + 1;
+      }
+
+      do Sys.wait(5000);
+      return;
+   }
+
+   method void play() {
+      var int cell;
+      var bool ended;
+      do displayBoard();
+
+      while (~ended) {
+         do Output.printString("Player ");
+         do Output.printInt(currPlayer);
+         let cell = Keyboard.readInt(", enter a cell from 0-8");
+         while ((cell < 0) | (cell > 8) | (~(board[cell] = 0))) {
+            if ((cell < 0) | (cell > 8)) {
+                do Output.printString("Invalid cell. Must be 0-8. Try again.");
+            }
+            else {
+                do Output.printString("Cell already taken. Try again.");
+            }
+            do Output.println();
+            let cell = Keyboard.readInt("Enter: ");
+         }
+
+         let board[cell] = currPlayer; 
+         do displayBoard();
+
+         let ended = checkWin(currPlayer);
+         if (ended) { 
+            do Output.printString("Player ");
+            do Output.printInt(currPlayer);
+            do Output.printString(" wins!"); 
+            do Output.println();
+         }
+         else {
+            let ended = checkFull();
+            if (ended) {
+               do Output.printString("Game Ended! It's a Tie!");
+               do Output.println();
+            }
+         }
+         let currPlayer = 3 - currPlayer;
+      }
+      return;
+   }
+}
+
+
+

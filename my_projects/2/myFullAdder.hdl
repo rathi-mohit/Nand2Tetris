@@ -1,0 +1,22 @@
+// This file is part of www.nand2tetris.org
+// and the book "The Elements of Computing Systems"
+// by Nisan and Schocken, MIT Press.
+// File name: projects/2/FullAdder.hdl
+/**
+ * Computes the sum of three bits.
+ */
+CHIP myFullAdder {
+    IN a, b, c;  // 1-bit inputs
+    OUT sum,     // Right bit of a + b + c
+        carry;   // Left bit of a + b + c
+
+    PARTS:
+    Xor(a = a, b = b, out = r1);
+    Xor(a = r1, b = c, out = sum);
+
+    And(a = a, b = b, out = l1);
+    And(a = a, b = c, out = l2);
+    And(a = b, b = c, out = l3);
+    Or(a = l1, b = l2, out = l4);
+    Or(a = l3, b = l4, out = carry);
+}

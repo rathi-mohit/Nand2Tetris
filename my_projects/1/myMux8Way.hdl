@@ -1,0 +1,9 @@
+CHIP myMux8Way {
+    IN a, b, c, d, e, f, g, h, sel[3];
+    OUT out;
+
+    PARTS:
+    myMux4Way(a = a, b = b, c = c, d = d, sel[0] = sel[0], sel[1] = sel[1], out = l1);
+    myMux4Way(a = e, b = f, c = g, d = h, sel[0] = sel[0], sel[1] = sel[1], out = l2);
+    myMux(a = l1, b = l2, sel = sel[2], out = out);
+}

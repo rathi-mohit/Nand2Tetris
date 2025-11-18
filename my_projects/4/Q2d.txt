@@ -1,0 +1,40 @@
+Backward Implication:
+
+Let G be a cyclic graph of order n. Let it's vertices be u1, u2, .., un. Let L(G) be it's Line graph
+Assume, without loss of generality, G's vertices have been labelled such that
+E(G) = {u1u2, u2u3, u3u4, ..., un-1un, unu1}
+
+Then, V(L(G)) = {V_u1_u2, V_u2_u3, ..., V_un-1_un, V_un_u1};
+define an isomorphism from V(G) to V(L(G)) as 
+    f(ui) = f(V_ui_ui+1) for i belongs_to {1, 2, ..., n-1}
+    f(un) = V_un_u1
+
+Observe that V_ui_ui+1 and V_ui+1_ui+2 share an edge as uiui+1 and ui+1ui+2 are both incident on the vertex ui+1 (for all i belongs_to {1, 2, ..., n-2})
+and V_un_u1 and V_u1_u2 share an edge as unu1 and u1u2 are both incident on u1.
+
+That means that for all i, j belongs to {1, 2, ..., n}, (i != j) if ui R uj then f(ui) R f(uj)
+Hence, G and L(G) are isomorphic as we've defined an isomorphism
+
+
+Forward Implication:
+Let G be a connected (simple) graph of order n. Let it's vertices be u1, u2, .., un.
+From 2(c), L(G) is also connected (simple) graph.
+Each vertex of L(G) corresponds to an edge in G, by definition. However, two vertices in L(G) are adjacent if and only if
+the respective corresponding edges in G were adjacent.
+
+That means, for any i belongs_to {1, 2, ... , n}, if d(u_i) is the degree of u_i then the number of edges 
+
+
+
+2 internally disjoint paths from V_u_u1 to V_v_v1
+
+FORWARD EASY thm 0.2
+
+BACKWARD EASIER IF THMS USED thm 0.2
+
+
+
+
+
+ 
+4 f h (i) i
